@@ -311,7 +311,7 @@
     font-weight: 600;
   }
 
-  /* CAKE — ORIGINAL (unchanged) */
+  /* CAKE — FREE STYLE */
   .cake-panel {
     max-width: 740px; margin: 0 auto;
     background: linear-gradient(145deg, #fff, #ffeede);
@@ -330,15 +330,18 @@
     overflow: hidden;
     border-radius: 22px;
   }
-  .cake-half {
+  .cake-photo {
     position: absolute; inset: 0;
-    transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
-    background: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80') center/cover no-repeat;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 22px;
+    transition: transform 1.2s cubic-bezier(.2, .8, .2, 1), opacity .8s;
+    z-index: 1;
   }
-  .cake-half.left { clip-path: inset(0 50% 0 0); border-radius: 22px 0 0 22px; }
-  .cake-half.right { clip-path: inset(0 0 0 50%); border-radius: 0 22px 22px 0; }
-  .cake-stage.cut .cake-half.left { transform: translateX(-50px) rotate(-7deg); }
-  .cake-stage.cut .cake-half.right { transform: translateX(50px) rotate(7deg); }
+  .cake-stage.cut .cake-photo {
+    transform: scale(1.08) rotate(4deg);
+    opacity: .5;
+  }
   .cut-line {
     position: absolute;
     top: 0; left: 50%;
@@ -411,7 +414,7 @@
   }
   .card p { font-size: 14px; color: #7a5543; line-height: 1.7; }
 
-  /* LETTER — BEAUTIFUL HANDWRITING STYLE */
+  /* LETTER */
   .letter-box {
     max-width: 800px; margin: 0 auto;
     background: linear-gradient(145deg, #fff, #fff3ec);
@@ -425,22 +428,14 @@
     font-family: 'Great Vibes', cursive;
     font-size: 54px; color: #d96b84; margin: 14px 0;
   }
-  .letter-content p {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(24px, 3.5vw, 34px);
-    line-height: 1.9;
-    color: #5e4030;
-    text-align: left;
-    padding: 0 10px;
-  }
+  .letter-content p { line-height: 2.15; color: #5e4030; font-size: 15px; }
   .type-cursor {
     display: inline-block;
-    width: 3px;
+    width: 2px;
     height: 1em;
     background: #d96b84;
-    margin-left: 3px;
+    margin-left: 2px;
     vertical-align: middle;
-    border-radius: 2px;
     animation: blink 0.8s infinite;
   }
   @keyframes blink {
@@ -627,13 +622,13 @@
   <div class="panel">
     <div class="photo-gallery">
       <div class="gallery-photo">
-        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=500&q=80" alt="Papa Memory 1">
+        <img src="paaaaaa.jpg" alt="Papa Memory 1">
       </div>
       <div class="gallery-photo">
-        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500&q=80" alt="Papa Memory 2">
+        <img src="papaa.jpg" alt="Papa Memory 2">
       </div>
       <div class="gallery-photo">
-        <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=500&q=80" alt="Papa Memory 3">
+        <img src="papappapa.jpg" alt="Papa Memory 3">
       </div>
     </div>
 
@@ -645,25 +640,24 @@
   </div>
 </section>
 
-<!-- CAKE — ORIGINAL (UNCHANGED) -->
+<!-- CAKE (FREE STYLE CUTTING) -->
 <section class="section alt" id="cake">
   <h2 class="sec-title">Cake Cutting Time</h2>
-  <p class="sec-sub">SWIPE DOWN TO CUT THE CAKE</p>
+  <p class="sec-sub">CUT IT ANY WAY YOU LIKE</p>
   <div class="sec-line"></div>
 
   <div class="cake-panel">
     <h3 style="font-family:'Cinzel',serif; color:#d96b84; margin-bottom:10px;">🎂 Delicious Birthday Cake</h3>
     <div class="cake-stage" id="cakeStage">
-      <div class="cake-half left"></div>
-      <div class="cake-half right"></div>
+      <img class="cake-photo" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Birthday Cake">
       <div class="cut-line"></div>
       <div class="knife">🔪</div>
       <canvas id="cutCanvas"></canvas>
     </div>
 
     <p class="cut-hint" id="cutHelp">
-      Start from the top of the glowing line.<br>
-      Swipe your finger or mouse straight down to cut the cake!
+      Swipe or drag anywhere on the cake to cut it.<br>
+      Cut it however you like — free style! 🔪✨
     </p>
     <div class="progress-outer"><div id="progress"></div></div>
     <div id="cutMessage">Waiting for the cake cutting... 💫</div>
@@ -700,7 +694,7 @@
   </div>
 </section>
 
-<!-- LETTER — BEAUTIFUL HANDWRITING -->
+<!-- LETTER -->
 <section class="section alt" id="letter">
   <h2 class="sec-title">A Letter For Papa</h2>
   <p class="sec-sub">A LITTLE SURPRISE WITH LOVE</p>
@@ -768,7 +762,7 @@ function enterSite() {
   setTimeout(setupCake, 150);
 }
 
-/* CAKE CUTTING — ORIGINAL (unchanged) */
+/* CAKE CUTTING — FREE STYLE */
 const cakeStage = document.getElementById("cakeStage");
 const cutCanvas = document.getElementById("cutCanvas");
 const ctx = cutCanvas.getContext("2d");
@@ -791,16 +785,12 @@ function drawGuide() {
   ctx.clearRect(0, 0, w, h);
   ctx.beginPath();
   ctx.setLineDash([6, 8]);
-  ctx.strokeStyle = "rgba(255,255,255,.9)";
+  ctx.strokeStyle = "rgba(255,255,255,.8)";
   ctx.lineWidth = 2;
   ctx.moveTo(w/2, 10);
   ctx.lineTo(w/2, h - 10);
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.beginPath();
-  ctx.arc(w/2, 12, 6, 0, Math.PI * 2);
-  ctx.fillStyle = "#fff";
-  ctx.fill();
 }
 
 function getPoint(e) {
@@ -811,9 +801,6 @@ function getPoint(e) {
 cutCanvas.addEventListener("pointerdown", e => {
   if (cakeCut) return;
   const p = getPoint(e);
-  const w = cakeStage.clientWidth, h = cakeStage.clientHeight;
-  if (Math.abs(p.x - w/2) > 40) return;
-  if (p.y < 10 || p.y > h * 0.3) return;
   drawing = true; progress = 0; lastPoint = p;
   cutCanvas.setPointerCapture(e.pointerId);
 });
@@ -821,14 +808,11 @@ cutCanvas.addEventListener("pointerdown", e => {
 cutCanvas.addEventListener("pointermove", e => {
   if (!drawing || cakeCut) return;
   const p = getPoint(e);
-  const w = cakeStage.clientWidth, h = cakeStage.clientHeight;
-  if (Math.abs(p.x - w/2) > 55) return;
-  if (p.y < lastPoint.y - 3) return;
 
   ctx.beginPath();
   ctx.moveTo(lastPoint.x, lastPoint.y);
   ctx.lineTo(p.x, p.y);
-  ctx.lineWidth = 6;
+  ctx.lineWidth = 7;
   ctx.lineCap = "round";
   ctx.strokeStyle = "rgba(255,255,255,.95)";
   ctx.shadowColor = "#f4879e";
@@ -836,17 +820,21 @@ cutCanvas.addEventListener("pointermove", e => {
   ctx.stroke();
   ctx.shadowBlur = 0;
 
-  progress = Math.max(0, Math.min(1, (p.y - 12) / (h - 24)));
-  document.getElementById("progress").style.width = (progress * 100) + "%";
+  // Free-style progress: count total drawn length
+  const dx = p.x - lastPoint.x;
+  const dy = p.y - lastPoint.y;
+  progress += Math.sqrt(dx*dx + dy*dy) / (cakeStage.clientWidth * 1.5);
+  document.getElementById("progress").style.width = Math.min(100, progress * 100) + "%";
   lastPoint = p;
-  if (progress >= 0.96) cutCake();
+
+  if (progress >= 0.55) cutCake();
 });
 
 function endCut() {
   if (!drawing) return;
   drawing = false;
   if (!cakeCut) {
-    document.getElementById("cutMessage").textContent = "✨ Keep swiping down!";
+    document.getElementById("cutMessage").textContent = "✨ Keep cutting the cake!";
   }
 }
 cutCanvas.addEventListener("pointerup", endCut);
@@ -868,13 +856,13 @@ function resetCake() {
   cakeStage.classList.remove("cut");
   document.getElementById("progress").style.width = "0%";
   document.getElementById("cutHelp").innerHTML =
-    "Start from the top of the glowing line.<br>Swipe your finger or mouse straight down to cut the cake!";
+    "Swipe or drag anywhere on the cake to cut it.<br>Cut it however you like — free style! 🔪✨";
   document.getElementById("cutMessage").textContent = "Waiting for the cake cutting... 💫";
   document.getElementById("resetButton").style.display = "none";
   setupCake();
 }
 
-/* CONFETTI — one-time burst */
+/* CONFETTI — one-time burst only */
 let animationId = null;
 function celebrate() {
   const canvas = document.getElementById("confetti");
@@ -915,7 +903,7 @@ function celebrate() {
   animate();
 }
 
-/* LETTER — beautiful handwriting typewriter */
+/* LETTER — typewriter effect */
 const letterMessage =
   "You are the most precious gift in our lives. We are so proud to be your child. " +
   "Every day you work hard, every day you care, and every day you show us what real love is. " +
@@ -945,14 +933,14 @@ function openLetter() {
       textEl.textContent += letterMessage.charAt(i);
       textEl.appendChild(cursor);
       i++;
-      setTimeout(type, 40);
+      setTimeout(type, 35);
     } else {
       cursor.remove();
       signEl.style.display = "block";
-      celebrate();
+      celebrate(); // 🎉 rain after letter completes
     }
   }
-  setTimeout(type, 350);
+  setTimeout(type, 300);
 }
 
 /* NAV */
